@@ -13,7 +13,7 @@ compiled for the handheld; they are not emulators. **No game data is included**:
 
 ### Budokai Tenkaichi 3: from the Android port ([dfdx047](https://github.com/dfdx047/Tenkaichi3DecompAndroid)), adapted to the handheld
 
-- **Z Warriors**: create your own fighters (body, parts, moves, colours, portraits) and pick them from the character select. Their online screens are not included.
+- **Z Warriors**: create your own fighters (body, parts, moves, colours, portraits) and pick them from the character select. No online sharing on BT3.
 - **Tag Team**: in the main menu, with offline modes and an online lobby.
 - **3D menu**: the fighter in 3D on the character select and a new map select. Off by default: turn on "3D menus" in the settings.
 - **Mod Manager**.

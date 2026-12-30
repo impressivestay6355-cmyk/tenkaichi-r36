@@ -9,31 +9,6 @@ compiled for the handheld; they are not emulators. **No game data is included**:
 | [`dbzbt3/`](dbzbt3) | Budokai Tenkaichi 3 | [Tenkaichi3Decomp](https://github.com/z3xox/Tenkaichi3Decomp) (z3xox) + [Tenkaichi3Decomp-Vita](https://github.com/arielxflores/Tenkaichi3Decomp-Vita) renderer (arielxflores) |
 | [`dbzbt4/`](dbzbt4) | Budokai Tenkaichi 4 (mod by [Team BT4](https://teambt4.wixsite.com/teambt4projects)) | [BT4decomp](https://github.com/NauTaro/DBZ-BT4-Tag-Team-Decomp) (NauTaro), itself built on Tenkaichi3Decomp |
 
-## What's new in 1.11
-
-### Budokai Tenkaichi 3: from the Android port ([dfdx047](https://github.com/dfdx047/Tenkaichi3DecompAndroid)), adapted to the handheld
-
-- **Z Warriors**: create your own fighters (body, parts, moves, colours, portraits) and pick them from the character select. No online sharing on BT3.
-- **Tag Team**: in the main menu, with offline modes and an online lobby.
-- **3D menu**: the fighter in 3D on the character select and a new map select. Off by default: turn on "3D menus" in the settings.
-- **Mod Manager**.
-
-### Budokai Tenkaichi 4: from NauTaro (BT4decomp up to 0.1.40.0 R5.4)
-
-- **Z Warriors**, with the Workshop and sharing in Quick Match (with PC players too) and private rooms.
-- **3D menu**: the fighters in 3D on the character select, with a 3D stage behind them. Off by default: turn on "3D character select" in the settings.
-- **Ranked** with Elo, player cards and character mastery; **Online Tournament** up to 32 players.
-- Emote wheel with sounds, Goku (End) outfits, many character balance changes and fixes.
-- Sign in with name and password, or play as a guest.
-
-### Handheld additions (both ports)
-
-- New settings window (hold SELECT 1.5 s), **Lite mode** and **Sustained clocks**.
-- Z Warriors made for a gamepad: free pointer on the right stick, zoom while painting, larger text.
-- No file windows: put codes in `import/codes`, pictures in `import/photos` and, on BT4, sounds in `import/voices`.
-- Safer updates: an update cut short (battery, power button) is undone at the next start.
-- Tag Team: small ally cards with face, health and ki.
-- Many fixes to Tag Team, Z Warriors, menus and the Workshop.
 
 ## Releases
 

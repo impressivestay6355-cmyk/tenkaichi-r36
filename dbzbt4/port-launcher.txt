@@ -279,6 +279,14 @@ echo 3 | $ESUDO tee /proc/sys/vm/drop_caches > /dev/null 2>&1
 old_swappiness=$(cat /proc/sys/vm/swappiness 2>/dev/null)
 echo 10 | $ESUDO tee /proc/sys/vm/swappiness > /dev/null 2>&1
 
+# Z Warriors' live preview (made again after every change) in memory, not on the card
+zwprev="$GAMEDIR/gamedata/mods/_zw_preview"
+zwmount=0
+if [ "$BIN" = "bt4.aarch64" ] && ! grep -qs " $zwprev " /proc/mounts; then
+  rm -rf "$zwprev" 2>/dev/null; mkdir -p "$zwprev"
+  $ESUDO mount -t tmpfs -o size=96m,mode=0777 tmpfs "$zwprev" 2>/dev/null && zwmount=1
+fi
+
 command -v pm_platform_helper > /dev/null 2>&1 && pm_platform_helper "$GAMEDIR/$BIN"
 ./$BIN &
 game=$!
@@ -286,6 +294,15 @@ sleep 1
 for t in /proc/$game/task/*; do $ESUDO renice -n -10 -p "${t##*/}" > /dev/null 2>&1; done
 wait $game
 status=$?
+# the game ends with status 5 to start again in the other language (the choice is saved; the selector is not asked twice)
+while [ $status = 5 ]; do
+  export BT4_PROFILE_SKIP_ONCE=1
+  ./$BIN &
+  game=$!
+  wait $game
+  status=$?
+done
+unset BT4_PROFILE_SKIP_ONCE
 if [ $status = 4 ]; then
   tried="${SDL3SHIM_SDL2_VIDEODRIVER:-}"
   for alt in kmsdrm mali wayland; do
@@ -300,6 +317,7 @@ if [ $status = 4 ]; then
     status=$?
   done
 fi
+[ $zwmount = 1 ] && { $ESUDO umount "$zwprev" 2>/dev/null; rmdir "$zwprev" 2>/dev/null; }
 [ -n "$old_swappiness" ] && echo "$old_swappiness" | $ESUDO tee /proc/sys/vm/swappiness > /dev/null 2>&1
 
 if [ -n "$zram" ]; then

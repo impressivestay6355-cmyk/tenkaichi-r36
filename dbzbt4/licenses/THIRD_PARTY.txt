@@ -16,6 +16,10 @@ Texts of all licences are in [`licenses/`](licenses). "R36S" = linked into the h
 | glibc, GCC runtime (with runtime exception) | C runtime shipped in the packages | LGPL-2.1+ / GPL-3.0 with GCC Runtime Library Exception | R36S |
 | DejaVu fonts | Text | Bitstream Vera / DejaVu | R36S |
 | Anton font | Titles | SIL OFL 1.1 | R36S |
+| Baloo 2 font | Text of the Z Warriors and added screens | SIL OFL 1.1 | R36S |
+| Bangers font | Titles (BT4) | SIL OFL 1.1 | R36S (BT4) |
+| Fira Sans font | Text | SIL OFL 1.1 | R36S |
+| Lua | Mod scripts | MIT | R36S |
 | xBRZ | Menu upscaling (BT4) | GPL-3.0 | R36S (BT4) |
 | libdatachannel, libjuice | WebRTC data channels, ICE (BT4 online) | MPL-2.0 | R36S (BT4) |
 | usrsctp | SCTP for data channels | BSD | R36S (BT4) |

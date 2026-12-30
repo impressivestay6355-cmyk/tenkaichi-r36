@@ -564,20 +564,8 @@ return {
                     -- Ally widgets follow the native per-viewport world anchors.
                 end
             end
+            -- (R36S) the allies are the game's own light cards (Side Ally Health), not drawn here
             U, W, viewportX = base, hud.w, 0
-            local scale=(hud.h/448)*.16/.58
-            for paneIndex,pane in ipairs(tag.floating_allies or {}) do
-                for _,anchor in ipairs(pane) do
-                    local ally=tag.actors[anchor.actor]
-                    if ally and ally.found and not ally.absorbed and (ally.hp or 0)>0 then
-                        viewportX=anchor.x*hud.w-407*.16*(hud.h/448)*.5
-                        hud.actor_anchor(paneIndex,anchor.actor,anchor.x*hud.w,anchor.y*hud.h)
-                        draw_tag_ally(hud,ally,anchor.y*hud.h,scale,false,true)
-                        hud.unanchor()
-                    end
-                end
-            end
-            viewportX=0
             if drawTimer then draw_timer(hud, game.timer, now) end
             lastTime = now
             return
@@ -590,11 +578,18 @@ return {
                 local f=setmetatable(own,{__index=game.fighters[1]})
                 if not drawCombo then f.hud_hits,f.hud_damage=0,-1 end
                 draw_side(hud,1,false,f,anim[1],now)
-                local allies={}
-                for _,a in ipairs(tag.actors) do if a.actor~=tag.view and a.team==0 and a.found and not a.absorbed then allies[#allies+1]=a end end
-                for i,a in ipairs(allies) do draw_tag_ally(hud,a,hud.h-(#allies-i+1)*104*U,U) end
+                -- (R36S) the allies are the game's own light cards (Side Ally Health), not drawn here: this HUD keeps
+                -- to the top of the screen
             end
-            -- The shared native Tag layer owns its radar, target and corner timer.
+            -- (BT3 R36S) the target at the right, as a one-on-one's opponent (fighters[2] is the followed fighter's
+            -- target), and the timer: BT3's Tag Team has no native layer of its own for them
+            local target=tag.target and tag.actors[tag.target]
+            local tf=game.fighters[2]
+            if target and target.found and not target.absorbed and tf then
+                if not drawCombo then tf=setmetatable({hud_hits=0,hud_damage=-1,hit_seq=anim[2].hitSeq,message_seq=anim[2].msgSeq},{__index=tf}) end
+                draw_side(hud,2,true,tf,anim[2],now)
+            end
+            if drawTimer then draw_timer(hud,game.timer,now) end
             lastTime=now
             return
         end
